@@ -1,0 +1,30 @@
+{
+  "dartDevToolsScreen": "cpu-profiler",
+  "devtoolsVersion": "2.39.0",
+  "cpuProfile": {
+    "sampleCount": 100,
+    "functions": [
+      {
+        "exclusiveTicks": 42,
+        "inclusiveTicks": 68,
+        "function": {
+          "name": "JsonDecoder.convert",
+          "location": { "script": { "uri": "/Users/dev/mobile/shop_app/lib/catalog_parser.dart" } }
+        }
+      },
+      {
+        "exclusiveTicks": 18,
+        "inclusiveTicks": 25,
+        "function": {
+          "name": "RenderSliverList.performLayout",
+          "location": { "script": { "uri": "package:flutter/src/rendering/sliver_list.dart" } }
+        }
+      }
+    ],
+    "samples": [
+      { "stack": [0, 1] },
+      { "stack": [0] },
+      { "stack": [1] }
+    ]
+  }
+}

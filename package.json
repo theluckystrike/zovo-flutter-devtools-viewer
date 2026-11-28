@@ -1,0 +1,287 @@
+{
+  "name": "zovo-flutter-devtools-viewer",
+  "displayName": "Flutter DevTools Trace Viewer",
+  "description": "Inspect Flutter DevTools and Dart VM .flutter-trace.json, .dart-profile.json, .devtools.json and .vm-profile.json offline: frame jank, CPU hotspots and leaks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-flutter-devtools-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-flutter-devtools-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-flutter-devtools-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "flutter",
+    "dart",
+    "devtools",
+    "profiler",
+    "frame-jank",
+    "timeline",
+    "performance",
+    "vm-profile",
+    "mobile",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-fluttertrace.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-fluttertrace.viewer",
+        "displayName": "Flutter DevTools Trace Viewer",
+        "selector": [
+          { "filenamePattern": "*.flutter-trace.json" },
+          { "filenamePattern": "*.dart-profile.json" },
+          { "filenamePattern": "*.devtools.json" },
+          { "filenamePattern": "*.vm-profile.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoFlutterTrace.openWith",
+        "title": "Open in Flutter DevTools Trace Viewer",
+        "category": "Flutter DevTools Trace Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoFlutterTrace.openSample",
+        "title": "Open the Sample .flutter-trace.json",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.openWalkthrough",
+        "title": "Get Started",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.auditFlutterTrace",
+        "title": "Audit Flutter trace (Pro, 1 free try)",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.diffFlutterTrace",
+        "title": "Compare two Flutter traces (Pro, 1 free try)",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.exportFlutterTraceInventory",
+        "title": "Export Flutter trace inventory (Pro, 1 free try)",
+        "category": "Flutter DevTools Trace Viewer"
+      },
+      {
+        "command": "zovoFlutterTrace.zovoPro.auditFlutterTrace",
+        "title": "Zovo Pro: Audit Flutter trace"
+      },
+      {
+        "command": "zovoFlutterTrace.zovoPro.diffFlutterTrace",
+        "title": "Zovo Pro: Compare two Flutter traces"
+      },
+      {
+        "command": "zovoFlutterTrace.zovoPro.exportFlutterTraceInventory",
+        "title": "Zovo Pro: Export Flutter trace inventory"
+      },
+      {
+        "command": "zovoFlutterTrace.zovoTitle.auditFlutterTrace",
+        "title": "Zovo Pro: Audit Flutter trace"
+      },
+      {
+        "command": "zovoFlutterTrace.zovoTitle.diffFlutterTrace",
+        "title": "Zovo Pro: Compare two Flutter traces"
+      },
+      {
+        "command": "zovoFlutterTrace.zovoTitle.exportFlutterTraceInventory",
+        "title": "Zovo Pro: Export Flutter trace inventory"
+      },
+      {
+        "command": "zovoFlutterTrace.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlutterTrace.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlutterTrace.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlutterTrace.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlutterTrace.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlutterTrace.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlutterTrace.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoFlutterTrace.zovoTitle.auditFlutterTrace",
+          "when": "activeCustomEditorId == 'zovo-fluttertrace.viewer' && config.zovoFlutterTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFlutterTrace.zovoTitle.diffFlutterTrace",
+          "when": "activeCustomEditorId == 'zovo-fluttertrace.viewer' && config.zovoFlutterTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFlutterTrace.zovoTitle.exportFlutterTraceInventory",
+          "when": "activeCustomEditorId == 'zovo-fluttertrace.viewer' && config.zovoFlutterTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoFlutterTrace.openWith",
+          "when": "resourceFilename =~ /\\.(flutter-trace\\.json|dart-profile\\.json|devtools\\.json|vm-profile\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoFlutterTrace.zovoPro.auditFlutterTrace",
+          "when": "resourceFilename =~ /\\.(flutter-trace\\.json|dart-profile\\.json|devtools\\.json|vm-profile\\.json)$/i && !explorerResourceIsFolder && config.zovoFlutterTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFlutterTrace.zovoPro.diffFlutterTrace",
+          "when": "resourceFilename =~ /\\.(flutter-trace\\.json|dart-profile\\.json|devtools\\.json|vm-profile\\.json)$/i && !explorerResourceIsFolder && config.zovoFlutterTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFlutterTrace.zovoPro.exportFlutterTraceInventory",
+          "when": "resourceFilename =~ /\\.(flutter-trace\\.json|dart-profile\\.json|devtools\\.json|vm-profile\\.json)$/i && !explorerResourceIsFolder && config.zovoFlutterTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoFlutterTrace.auditFlutterTrace", "when": "config.zovoFlutterTrace.showProTools" },
+        { "command": "zovoFlutterTrace.diffFlutterTrace", "when": "config.zovoFlutterTrace.showProTools" },
+        { "command": "zovoFlutterTrace.exportFlutterTraceInventory", "when": "config.zovoFlutterTrace.showProTools" },
+        { "command": "zovoFlutterTrace.zovoPro.auditFlutterTrace", "when": "false" },
+        { "command": "zovoFlutterTrace.zovoPro.diffFlutterTrace", "when": "false" },
+        { "command": "zovoFlutterTrace.zovoPro.exportFlutterTraceInventory", "when": "false" },
+        { "command": "zovoFlutterTrace.zovoTitle.auditFlutterTrace", "when": "false" },
+        { "command": "zovoFlutterTrace.zovoTitle.diffFlutterTrace", "when": "false" },
+        { "command": "zovoFlutterTrace.zovoTitle.exportFlutterTraceInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Flutter DevTools Trace Viewer",
+      "properties": {
+        "zovoFlutterTrace.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Flutter DevTools and Dart VM profile files up to this size open in Flutter DevTools Trace Viewer."
+        },
+        "zovoFlutterTrace.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed frames, CPU hotspots, memory counters and findings shown on one page."
+        },
+        "zovoFlutterTrace.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Flutter trace audit, trace diff and report export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoFlutterTrace.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Flutter trace files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoFlutterTrace.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.fluttertrace.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoFlutterTrace.start",
+        "title": "Get started with Flutter DevTools Trace Viewer",
+        "description": "Inspect .flutter-trace.json, .dart-profile.json, .devtools.json and .vm-profile.json files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Flutter DevTools trace",
+            "description": "Click any .flutter-trace.json, .dart-profile.json, .devtools.json or .vm-profile.json file in the Explorer, or run Open in Flutter DevTools Trace Viewer.\n[Open the sample .flutter-trace.json](command:zovoFlutterTrace.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .flutter-trace.json file open in the viewer showing janky frames, CPU hotspots, memory counters and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoFlutterTrace.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

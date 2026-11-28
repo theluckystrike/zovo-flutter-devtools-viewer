@@ -1,0 +1,43 @@
+{
+  "dartDevToolsScreen": "performance",
+  "devtoolsVersion": "2.39.0",
+  "flutterVersion": "3.27.1",
+  "performance": {
+    "flutterFrames": [
+      { "number": 41, "elapsed": 8400, "raster": 6100, "shaderCompilation": 0, "vsyncOverhead": 420 },
+      { "number": 42, "elapsed": 21500, "raster": 12400, "shaderCompilation": 0, "vsyncOverhead": 510 },
+      { "number": 43, "elapsed": 38900, "raster": 41200, "shaderCompilation": 14800, "vsyncOverhead": 890 },
+      { "number": 44, "elapsed": 9200, "raster": 7400, "shaderCompilation": 0, "vsyncOverhead": 310 }
+    ],
+    "traceEvents": [
+      {
+        "ph": "X",
+        "pid": 1,
+        "tid": 1,
+        "ts": 100000,
+        "dur": 54200,
+        "cat": "Embedder",
+        "name": "CheckoutListView.build",
+        "args": {
+          "source": "/Users/dev/mobile/shop_app/lib/checkout_page.dart",
+          "auth": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.sample"
+        }
+      },
+      {
+        "ph": "X",
+        "pid": 1,
+        "tid": 2,
+        "ts": 160000,
+        "dur": 19500,
+        "cat": "Skia",
+        "name": "GrGLProgramBuilder::Finalize",
+        "args": { "shader": "rrect_blur_mask" }
+      }
+    ]
+  },
+  "memory": {
+    "samples": [
+      { "rss": 612368384, "used": 184549376, "external": 67108864 }
+    ]
+  }
+}
